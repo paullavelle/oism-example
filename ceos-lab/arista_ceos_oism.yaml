@@ -1,0 +1,76 @@
+name: arista_ceos_oism
+mgmt:
+  network: clab-mgmt
+  ipv4-subnet: 172.16.1.0/24
+
+topology:
+  kinds:
+    ceos:
+      image: ceos-lab:4.35.0F
+      binds:
+        - EosIntfMapping.json:/mnt/flash/EosIntfMapping.json:ro
+
+  nodes:
+    spine-01:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.11
+    spine-02:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.12
+    leaf-01:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.21
+    leaf-02:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.22
+    leaf-03:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.23
+    leaf-04:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.24
+    leaf-05:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.25
+    leaf-06:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.26
+    host-01:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.41
+    host-02:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.42
+    host-03:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.43
+    wan-01:
+      kind: ceos
+      mgmt-ipv4: 172.16.1.51
+
+  links:
+  - endpoints: [spine-01:eth1,  leaf-01:eth1]
+  - endpoints: [spine-01:eth2,  leaf-02:eth1]
+  - endpoints: [spine-01:eth3,  leaf-03:eth1]
+  - endpoints: [spine-01:eth4,  leaf-04:eth1]
+  - endpoints: [spine-01:eth5,  leaf-05:eth1]
+  - endpoints: [spine-01:eth6,  leaf-06:eth1]
+  - endpoints: [spine-02:eth1,  leaf-01:eth2]
+  - endpoints: [spine-02:eth2,  leaf-02:eth2]
+  - endpoints: [spine-02:eth3,  leaf-03:eth2]
+  - endpoints: [spine-02:eth4,  leaf-04:eth2]
+  - endpoints: [spine-02:eth5,  leaf-05:eth2]
+  - endpoints: [spine-02:eth6,  leaf-06:eth2]
+  - endpoints: [leaf-01:eth3,  leaf-02:eth3]
+  - endpoints: [leaf-01:eth4,  leaf-02:eth4]
+  - endpoints: [leaf-03:eth3,  leaf-04:eth3]
+  - endpoints: [leaf-03:eth4,  leaf-04:eth4]
+  - endpoints: [leaf-05:eth3,  leaf-06:eth3]
+  - endpoints: [leaf-05:eth4,  leaf-06:eth4]
+  - endpoints: [leaf-01:eth5,  host-01:eth1]
+  - endpoints: [leaf-02:eth5,  host-01:eth2]
+  - endpoints: [leaf-03:eth5,  host-02:eth1]
+  - endpoints: [leaf-04:eth5,  host-02:eth2]
+  - endpoints: [leaf-05:eth5,  wan-01:eth1]
+  - endpoints: [leaf-06:eth5,  wan-01:eth2]
+  - endpoints: [wan-01:eth3,  host-03:eth1]
